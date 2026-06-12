@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CARICA Awards 2027 - Registro de Atividades</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #F8FAFC; color: #1E293B; min-height: 100vh; }
+.header { background: #0F172A; padding: 16px 24px 0; position: sticky; top: 0; z-index: 10; }
+.header-inner { max-width: 640px; margin: 0 auto; }
+.logo-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.logo-svg { width: 200px; }
+.total-box { text-align: right; }
+.total-label { color: #94A3B8; font-size: 11px; }
+.total-num { color: #34D399; font-size: 20px; font-weight: 700; }
+.sync-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding: 7px 12px; background: #1E293B; border-radius: 10px; font-size: 12px; }
+.sync-ok { color: #34D399; font-weight: 600; flex: 1; }
+.tabs { display: flex; gap: 4px; }
+.tab { flex: 1; padding: 10px 0; border: none; cursor: pointer; font-weight: 600; font-size: 13px; background: transparent; color: #64748B; border-radius: 8px 8px 0 0; transition: all .15s; }
+.tab.active { background: #F1F5F9; color: #0F172A; }
+.main { max-width: 640px; margin: 0 auto; padding: 20px 16px 80px; }
+.card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 1px 8px rgba(0,0,0,0.06); margin-bottom: 20px; }
+.card-title { font-weight: 700; font-size: 14px; margin-bottom: 14px; color: #475569; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+label.lbl { display: block; font-size: 12px; font-weight: 600; color: #64748B; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+input, select, textarea { width: 100%; padding: 10px 12px; border: 1.5px solid #E2E8F0; border-radius: 8px; font-size: 14px; color: #1E293B; background: #F8FAFC; outline: none; font-family: inherit; }
+select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748B' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 28px; background-color: #F8FAFC; }
+textarea { resize: none; line-height: 1.5; }
+.cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.cat-btn { padding: 6px 12px; border-radius: 20px; border: 2px solid #E2E8F0; background: #fff; color: #64748B; font-weight: 600; font-size: 12px; cursor: pointer; transition: all .12s; }
+.btn-primary { width: 100%; padding: 12px; background: #0F172A; color: #fff; border: none; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 4px; }
+.btn-secondary { width: 100%; padding: 10px; background: #F1F5F9; color: #64748B; border: none; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; margin-top: 8px; }
+.filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; }
+.filter-chip { padding: 6px 12px; border-radius: 20px; border: 1.5px solid #E2E8F0; background: #fff; color: #94A3B8; font-weight: 600; font-size: 12px; cursor: pointer; white-space: nowrap; transition: all .12s; }
+.activity-card { background: #fff; border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.act-meta { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; flex-wrap: wrap; }
+.act-cat { font-weight: 700; font-size: 11px; padding: 2px 8px; border-radius: 10px; }
+.act-date { color: #94A3B8; font-size: 12px; }
+.act-time { color: #64748B; font-size: 12px; font-weight: 600; }
+.act-dur { color: #059669; margin-left: 4px; }
+.act-val { color: #059669; font-weight: 700; font-size: 12px; }
+.act-desc { font-size: 14px; color: #334155; line-height: 1.5; }
+.act-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.icon-btn { background: none; border: none; cursor: pointer; font-size: 16px; padding: 4px 6px; border-radius: 6px; }
+.empty { text-align: center; color: #94A3B8; padding: 40px 0; font-size: 14px; }
+.summary-hero { background: #0F172A; border-radius: 16px; padding: 20px; margin-bottom: 16px; color: #fff; }
+.summary-hero h2 { font-size: 32px; font-weight: 800; margin: 4px 0 8px; }
+.summary-hero .hero-sub { color: #94A3B8; font-size: 12px; }
+.hero-vals { display: flex; gap: 20px; }
+.hero-val-label { color: #94A3B8; font-size: 11px; }
+.hero-val-num { font-weight: 700; }
+.sum-card { background: #fff; border-radius: 14px; padding: 16px; margin-bottom: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); display: flex; align-items: center; gap: 14px; }
+.sum-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.sum-dot { width: 18px; height: 18px; border-radius: 9px; }
+.sum-count { font-size: 24px; font-weight: 800; }
+.sum-unit { font-size: 11px; color: #94A3B8; }
+.dist-title { font-weight: 700; font-size: 13px; color: #64748B; margin: 16px 0 10px; }
+.dist-row { margin-bottom: 10px; }
+.dist-labels { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+.dist-bar-bg { background: #F1F5F9; border-radius: 6px; height: 8px; overflow: hidden; }
+.dist-bar { height: 100%; border-radius: 6px; transition: width .4s; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-row">
+      <svg class="logo-svg" viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="680" height="180" rx="16" fill="#0F172A"/>
+        <rect x="0" y="0" width="680" height="180" rx="16" fill="none" stroke="#C9A84C" stroke-width="1.2" opacity="0.6"/>
+        <line x1="30" y1="98" x2="200" y2="98" stroke="#C9A84C" stroke-width="0.8" opacity="0.7"/>
+        <polygon points="340,94 346,98 340,102 334,98" fill="#C9A84C"/>
+        <polygon points="320,94 326,98 320,102 314,98" fill="#C9A84C" opacity="0.5"/>
+        <polygon points="300,94 306,98 300,102 294,98" fill="#C9A84C" opacity="0.3"/>
+        <line x1="358" y1="98" x2="650" y2="98" stroke="#C9A84C" stroke-width="0.8" opacity="0.7"/>
+        <text x="340" y="136" text-anchor="middle" font-family="Georgia, serif" font-size="58" font-weight="bold" fill="#F0C040" letter-spacing="12">CARICA</text>
+        <text x="340" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#FFFFFF" letter-spacing="16">AWARDS</text>
+        <text x="340" y="178" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#E8C96A" letter-spacing="12">2027</text>
+      </svg>
+      <div class="total-box">
+        <div class="total-label">Total</div>
+        <div class="total-num" id="totalCount">0 ativ.</div>
+      </div>
+    </div>
+    <div class="sync-bar">
+      <span>💾</span>
+      <span class="sync-ok" id="sync-msg">Dados salvos localmente</span>
+      <span style="color:#475569;font-size:11px" id="sync-time"></span>
+    </div>
+    <div class="tabs">
+      <button class="tab active" onclick="switchView('log')">📋 Registrar</button>
+      <button class="tab" onclick="switchView('summary')">📊 Resumo</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div id="view-log">
+    <div class="card">
+      <div class="card-title" id="form-title">➕ Nova atividade</div>
+      <div class="grid2">
+        <div><label class="lbl">Data</label><input type="date" id="f-date" min="2026-06-11"></div>
+        <div><label class="lbl">Financeiro (R$)</label><input type="number" id="f-value" placeholder="0,00"></div>
+      </div>
+      <div class="grid2">
+        <div><label class="lbl">Início</label><select id="f-start"></select></div>
+        <div><label class="lbl">Fim <span id="dur-label" style="color:#059669;font-size:11px;font-weight:700;margin-left:6px;"></span></label><select id="f-end"></select></div>
+      </div>
+      <div style="margin-bottom:10px">
+        <label class="lbl">Categoria</label>
+        <div class="cats" id="cat-btns"></div>
+      </div>
+      <div style="margin-bottom:14px">
+        <label class="lbl">Descrição</label>
+        <textarea id="f-desc" rows="2" placeholder="Descreva a atividade realizada..."></textarea>
+      </div>
+      <button class="btn-primary" onclick="addOrUpdate()">Registrar atividade</button>
+      <button class="btn-secondary hidden" id="btn-cancel" onclick="cancelEdit()">Cancelar</button>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div id="activity-list"></div>
+  </div>
+
+  <div id="view-summary" class="hidden">
+    <div class="summary-hero">
+      <div class="hero-sub">Total desde 11/06/2026</div>
+      <h2 id="sum-total">0 atividades</h2>
+      <div class="hero-vals" id="sum-vals"></div>
+    </div>
+    <div id="sum-cards"></div>
+    <div class="dist-title">DISTRIBUIÇÃO</div>
+    <div id="sum-dist"></div>
+  </div>
+</div>
+
+<script>
+const CATEGORIES = [
+  { id:"networking", label:"Networking", color:"#6366F1", bg:"#EEF2FF" },
+  { id:"financial_advisor", label:"Financial Advisor", color:"#0891B2", bg:"#ECFEFF" },
+  { id:"prospeccao", label:"Prospecção", color:"#D97706", bg:"#FFFBEB" },
+  { id:"relacionamentos", label:"Relacionamentos Institucionais", color:"#7C3AED", bg:"#F5F3FF" },
+  { id:"novos_negocios", label:"Novos Negócios", color:"#059669", bg:"#ECFDF5" },
+  { id:"captacao", label:"Captação", color:"#DC2626", bg:"#FEF2F2" },
+  { id:"receita", label:"Receita", color:"#1D4ED8", bg:"#EFF6FF" },
+];
+
+const TIME_SLOTS = Array.from({length:48},(_,i)=>{
+  const h=Math.floor(i/2),m=i%2===0?"00":"30";
+  return String(h).padStart(2,"0")+":"+m;
+});
+
+const START_DATE="2026-06-11";
+const STORAGE_KEY="carica_atividades_v1";
+
+const DEFAULT_DATA = [
+  {id:1749636000001,date:"2026-06-11",timeStart:"07:00",timeEnd:"07:30",category:"networking",description:"Academia - Networking",value:""},
+  {id:1749636000002,date:"2026-06-11",timeStart:"07:30",timeEnd:"",category:"relacionamentos",description:"Rogerio MA7",value:""},
+  {id:1749636000003,date:"2026-06-11",timeStart:"08:30",timeEnd:"",category:"prospeccao",description:"Cliff",value:""},
+  {id:1749636000004,date:"2026-06-11",timeStart:"09:00",timeEnd:"",category:"relacionamentos",description:"Fabio Cruz - Openk",value:""},
+  {id:1749636000005,date:"2026-06-11",timeStart:"14:00",timeEnd:"",category:"prospeccao",description:"Gabriel Moreira - Avenue - Portabilidade Previdência",value:""},
+];
+
+// Load from localStorage or use default
+let activities = [];
+try {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  activities = saved ? JSON.parse(saved) : DEFAULT_DATA;
+  if(!saved) save(); // seed defaults
+} catch(e) { activities = DEFAULT_DATA; }
+
+let editId=null, filterCat="all", selectedCat="networking";
+
+function save() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(activities));
+    const now = new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
+    document.getElementById("sync-msg").textContent="Salvo automaticamente ✓";
+    document.getElementById("sync-time").textContent=now;
+  } catch(e) {}
+}
+
+function todayStr(){return new Date().toISOString().slice(0,10);}
+function currentSlot(){
+  const now=new Date(),h=String(now.getHours()).padStart(2,"0"),m=now.getMinutes()<30?"00":"30";
+  return h+":"+m;
+}
+function formatDate(d){return new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"short"});}
+function calcDur(s,e){
+  if(!s||!e)return null;
+  const [sh,sm]=s.split(":").map(Number),[eh,em]=e.split(":").map(Number);
+  const mins=(eh*60+em)-(sh*60+sm);
+  if(mins<=0)return null;
+  const h=Math.floor(mins/60),m=mins%60;
+  return h===0?m+"min":m===0?h+"h":h+"h"+m+"min";
+}
+function cat(id){return CATEGORIES.find(c=>c.id===id)||CATEGORIES[0];}
+
+function init(){
+  document.getElementById("f-date").value=todayStr();
+  buildTimeSelects();buildCatBtns();buildFilters();render();
+}
+
+function buildTimeSelects(){
+  const fs=document.getElementById("f-start"),fe=document.getElementById("f-end");
+  fs.innerHTML=TIME_SLOTS.map(t=>`<option value="${t}"${t===currentSlot()?" selected":""}>${t}</option>`).join("");
+  fe.innerHTML=`<option value="">— opcional —</option>`+TIME_SLOTS.map(t=>`<option value="${t}">${t}</option>`).join("");
+  fs.onchange=()=>{updateEndSlots();updateDur();};
+  fe.onchange=updateDur;
+  updateEndSlots();
+}
+
+function updateEndSlots(){
+  const start=document.getElementById("f-start").value,fe=document.getElementById("f-end"),prev=fe.value;
+  const idx=TIME_SLOTS.indexOf(start),opts=TIME_SLOTS.slice(idx+1);
+  fe.innerHTML=`<option value="">— opcional —</option>`+opts.map(t=>`<option value="${t}">${t}</option>`).join("");
+  if(opts.includes(prev))fe.value=prev;
+}
+
+function updateDur(){
+  const d=calcDur(document.getElementById("f-start").value,document.getElementById("f-end").value);
+  document.getElementById("dur-label").textContent=d?"⏱ "+d:"";
+}
+
+function buildCatBtns(){
+  document.getElementById("cat-btns").innerHTML=CATEGORIES.map(c=>`
+    <button class="cat-btn" onclick="selectCat('${c.id}')"
+      style="border-color:${selectedCat===c.id?c.color:"#E2E8F0"};background:${selectedCat===c.id?c.bg:"#fff"};color:${selectedCat===c.id?c.color:"#64748B"}">
+      ${c.label}</button>`).join("");
+}
+
+function selectCat(id){selectedCat=id;buildCatBtns();}
+
+function buildFilters(){
+  document.getElementById("filters").innerHTML=
+    `<button class="filter-chip" onclick="setFilter('all')" style="${filterCat==="all"?"border-color:#1E293B;background:#F1F5F9;color:#1E293B":""}">Todas</button>`+
+    CATEGORIES.map(c=>`<button class="filter-chip" onclick="setFilter('${c.id}')" style="${filterCat===c.id?`border-color:${c.color};background:${c.bg};color:${c.color}`:""}">
+      ${c.label}</button>`).join("");
+}
+
+function setFilter(id){filterCat=id;buildFilters();renderList();}
+
+function addOrUpdate(){
+  const desc=document.getElementById("f-desc").value.trim();
+  if(!desc)return;
+  const entry={
+    id:editId!==null?editId:Date.now(),
+    date:document.getElementById("f-date").value,
+    timeStart:document.getElementById("f-start").value,
+    timeEnd:document.getElementById("f-end").value,
+    category:selectedCat,
+    description:desc,
+    value:document.getElementById("f-value").value
+  };
+  activities=editId!==null?activities.map(a=>a.id===editId?entry:a):[...activities,entry];
+  editId=null;
+  document.getElementById("f-desc").value="";
+  document.getElementById("f-value").value="";
+  document.getElementById("f-end").value="";
+  document.getElementById("form-title").textContent="➕ Nova atividade";
+  document.getElementById("btn-cancel").classList.add("hidden");
+  updateDur();save();render();
+}
+
+function cancelEdit(){
+  editId=null;
+  document.getElementById("f-desc").value="";
+  document.getElementById("f-value").value="";
+  document.getElementById("form-title").textContent="➕ Nova atividade";
+  document.getElementById("btn-cancel").classList.add("hidden");
+}
+
+function startEdit(id){
+  const a=activities.find(x=>x.id===id);if(!a)return;
+  editId=id;
+  document.getElementById("f-date").value=a.date;
+  document.getElementById("f-value").value=a.value||"";
+  document.getElementById("f-start").value=a.timeStart||currentSlot();
+  updateEndSlots();
+  document.getElementById("f-end").value=a.timeEnd||"";
+  selectedCat=a.category;buildCatBtns();
+  document.getElementById("f-desc").value=a.description;
+  document.getElementById("form-title").textContent="✏️ Editar atividade";
+  document.getElementById("btn-cancel").classList.remove("hidden");
+  updateDur();window.scrollTo(0,0);switchView("log");
+}
+
+function removeActivity(id){
+  activities=activities.filter(a=>a.id!==id);
+  if(editId===id)cancelEdit();
+  save();render();
+}
+
+function render(){
+  document.getElementById("totalCount").textContent=activities.filter(a=>a.date>=START_DATE).length+" ativ.";
+  renderList();renderSummary();
+}
+
+function renderList(){
+  const filtered=activities.filter(a=>(filterCat==="all"||a.category===filterCat)&&a.date>=START_DATE)
+    .sort((a,b)=>{const d=b.date.localeCompare(a.date);return d!==0?d:(b.timeStart||"").localeCompare(a.timeStart||"");});
+  const el=document.getElementById("activity-list");
+  if(!filtered.length){el.innerHTML=`<div class="empty">Nenhuma atividade nessa categoria.</div>`;return;}
+  el.innerHTML=filtered.map(a=>{
+    const c=cat(a.category),dur=calcDur(a.timeStart,a.timeEnd);
+    const timeStr=a.timeStart?`🕐 ${a.timeStart}${a.timeEnd?` – ${a.timeEnd}`:""}${dur?` <span class="act-dur">(${dur})</span>`:""}` :"";
+    const valStr=a.value?`<span class="act-val">R$ ${parseFloat(a.value).toLocaleString("pt-BR",{minimumFractionDigits:2})}</span>`:"";
+    return `<div class="activity-card" style="border-left:4px solid ${c.color}">
+      <div style="flex:1">
+        <div class="act-meta">
+          <span class="act-cat" style="background:${c.bg};color:${c.color}">${c.label}</span>
+          <span class="act-date">${formatDate(a.date)}</span>
+          ${timeStr?`<span class="act-time">${timeStr}</span>`:""}${valStr}
+        </div>
+        <div class="act-desc">${a.description}</div>
+      </div>
+      <div class="act-actions">
+        <button class="icon-btn" onclick="startEdit(${a.id})">✏️</button>
+        <button class="icon-btn" style="color:#EF4444" onclick="removeActivity(${a.id})">🗑</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function renderSummary(){
+  const acts=activities.filter(a=>a.date>=START_DATE),total=acts.length;
+  document.getElementById("sum-total").textContent=total+" atividade"+(total!==1?"s":"");
+  const tRec=acts.filter(a=>a.category==="receita").reduce((s,a)=>s+(parseFloat(a.value)||0),0);
+  const tFin=acts.reduce((s,a)=>s+(parseFloat(a.value)||0),0);
+  document.getElementById("sum-vals").innerHTML=
+    (tRec>0?`<div><div class="hero-val-label">Receita</div><div class="hero-val-num" style="color:#34D399">R$ ${tRec.toLocaleString("pt-BR",{minimumFractionDigits:2})}</div></div>`:"")+
+    (tFin>0?`<div><div class="hero-val-label">Financeiro total</div><div class="hero-val-num" style="color:#60A5FA">R$ ${tFin.toLocaleString("pt-BR",{minimumFractionDigits:2})}</div></div>`:"");
+  const summary=CATEGORIES.map(c=>{
+    const ca=acts.filter(a=>a.category===c.id);
+    const tot=ca.reduce((s,a)=>s+(parseFloat(a.value)||0),0);
+    const mins=ca.reduce((s,a)=>{
+      if(!a.timeStart||!a.timeEnd)return s;
+      const[sh,sm]=a.timeStart.split(":").map(Number),[eh,em]=a.timeEnd.split(":").map(Number);
+      const m=(eh*60+em)-(sh*60+sm);return m>0?s+m:s;
+    },0);
+    return{...c,count:ca.length,total:tot,totalMins:mins};
+  });
+  document.getElementById("sum-cards").innerHTML=summary.map(c=>{
+    const hh=Math.floor(c.totalMins/60),mm=c.totalMins%60;
+    const tl=c.totalMins>0?(hh>0?hh+"h"+(mm>0?mm+"min":""):mm+"min"):null;
+    return`<div class="sum-card">
+      <div class="sum-icon" style="background:${c.bg}"><div class="sum-dot" style="background:${c.color}"></div></div>
+      <div style="flex:1"><div style="font-weight:700;font-size:14px">${c.label}</div>
+        <div style="display:flex;gap:10px;margin-top:2px">
+          ${tl?`<span style="color:#64748B;font-size:12px">⏱ ${tl}</span>`:""}
+          ${c.total>0?`<span style="color:#059669;font-size:12px;font-weight:600">R$ ${c.total.toLocaleString("pt-BR",{minimumFractionDigits:2})}</span>`:""}
+        </div></div>
+      <div style="text-align:right"><div class="sum-count" style="color:${c.color}">${c.count}</div>
+        <div class="sum-unit">${c.count===1?"atividade":"atividades"}</div></div>
+    </div>`;
+  }).join("");
+  document.getElementById("sum-dist").innerHTML=summary.filter(c=>c.count>0).map(c=>{
+    const pct=total>0?Math.round(c.count/total*100):0;
+    return`<div class="dist-row">
+      <div class="dist-labels"><span style="color:${c.color};font-weight:600">${c.label}</span><span style="color:#94A3B8">${pct}%</span></div>
+      <div class="dist-bar-bg"><div class="dist-bar" style="width:${pct}%;background:${c.color}"></div></div>
+    </div>`;
+  }).join("");
+}
+
+function switchView(v){
+  document.getElementById("view-log").classList.toggle("hidden",v!=="log");
+  document.getElementById("view-summary").classList.toggle("hidden",v!=="summary");
+  document.querySelectorAll(".tab").forEach((t,i)=>t.classList.toggle("active",(i===0&&v==="log")||(i===1&&v==="summary")));
+}
+
+document.getElementById("f-desc").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();addOrUpdate();}});
+init();
+</script>
+</body>
+</html>
